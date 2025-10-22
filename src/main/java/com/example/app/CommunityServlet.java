@@ -17,14 +17,15 @@ public class CommunityServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         if(req.getSession().getAttribute("logonUser")!=null){
-
+            req.setAttribute("auth", true);
         }else {
             req.setAttribute("auth", false);
-            SqlSession sqlSession = MybatisUtil.build().openSession(true);
-            List<Article> articles = sqlSession.selectList("mappers.ArticleMapper.selectAll");
-
-            req.setAttribute("articles", articles);
-            req.getRequestDispatcher("/community.jsp").forward(req, resp);
         }
+
+        SqlSession sqlSession = MybatisUtil.build().openSession(true);
+        List<Article> articles = sqlSession.selectList("mappers.ArticleMapper.selectAll");
+
+        req.setAttribute("articles", articles);
+        req.getRequestDispatcher("/community.jsp").forward(req, resp);
     }
 }
