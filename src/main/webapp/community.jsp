@@ -19,15 +19,16 @@
         -- 유저목록 --
     </div>
     <div style="flex:4">
-        <!-- 배너 -->
+        <!-- 베너 -->
         <div>
             이미지 배너
         </div>
-        <!-- 네비게이터 -->
+        <!-- 네이게이터 -->
         <div>
+            전체 글수 : <span>${count}</span>
             <button onclick="location.href='/community/new'">작성하기</button>
         </div>
-        <!-- 글목록 영역 -->
+        <!-- 글 목록 영역 -->
         <div>
             <c:forEach items="${articles}" var="one">
                 <div class="article-item">
@@ -46,12 +47,21 @@
                     </div>
                     <div>
                         <a href="/article?no=${one.no}" class="article-link">
-                            <span style="font-size: 1.1rem; font-weight: 500">${one.title}</span>
-                            <c:out value="${one.title}"/>
+                            <span style="font-size: 1.1rem; font-weight: 500">
+                                    <c:out value="${one.title}"/>
+                            </span>
                         </a>
                         <small>💬 ${one.commentCnt}</small>
                     </div>
                 </div>
+            </c:forEach>
+        </div>
+        <!-- 페이지 링크 영역 -->
+        <div style="padding: 1.5rem 0rem">
+            <c:forEach var="i" begin="1" end="${lastPage}">
+                <a href="/community?page=${i}"
+                   class="${page == i ? 'active-page-link':'page-link'} "
+                >${i}</a>
             </c:forEach>
         </div>
     </div>

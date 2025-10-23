@@ -10,6 +10,13 @@
     <select id="selectAll" resultType="Article">
         select * from article order by wroteAt desc
     </select>
+    <select id="countAll" resultType="int">
+        select count(*) from article order by wroteAt desc
+    </select>
+    <select id="selectByOffset" resultType="Article" parameterType="int">
+        select * from article order by wroteAt desc limit 10 offset #{offset}
+    </select>
+
     <select id="selectByTopic" resultType="Article" parameterType="string">
         select * from article where topic=#{topic}
     </select>
@@ -25,4 +32,7 @@
     <update id="decreaseLikeCnt" parameterType="int">
         update article set likeCnt=likeCnt-1 where no=#{no}
     </update>
+    <delete id="deleteByNo" parameterType="int">
+        delete from article where no=#{no}
+    </delete>
 </mapper>

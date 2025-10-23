@@ -28,8 +28,10 @@
                     <span>${article.prettyWroteAt}</span>&middot;
                     <span>👁${article.viewCnt}</span>
                 </div>
+                <c:if test="${owner}"></c:if>
                 <div>
-                    <button>📌</button>
+                    <a href="/article/delete?no=${article.no}">
+                        <button>삭제</button></a>
                 </div>
             </div>
             <div>
