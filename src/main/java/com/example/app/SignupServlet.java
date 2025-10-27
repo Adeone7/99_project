@@ -57,7 +57,7 @@ public class SignupServlet extends HttpServlet {
                 r = sqlSession.insert("mappers.MemberMapper.insertMember", member);
             }
         }
-        sqlSession.close();
+
 
         Member found1 =
                 sqlSession.selectOne("mappers.MemberMapper.selectById", id);

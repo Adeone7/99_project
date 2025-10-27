@@ -16,14 +16,21 @@
 <%@ include file="/template/header.jspf" %>
 <div class="main">
     <div style="flex:1">
-        -- 유저목록 --
+        <h4>에디터초이스</h4>
+        <ul>
+            <c:forEach var="one" items="${top5Likes}">
+                <li style="font-size: small">
+                    <a href="/article?no=${one.no}">${one.title}</a>
+                </li>
+            </c:forEach>
+        </ul>
     </div>
     <div style="flex:4">
-        <!-- 베너 -->
+        <!-- 배너 -->
         <div>
             이미지 배너
         </div>
-        <!-- 네이게이터 -->
+        <!-- 네비게이터 -->
         <div>
             전체 글수 : <span>${count}</span>
             <button onclick="location.href='/community/new'">작성하기</button>
@@ -69,13 +76,20 @@
             <form action="/community">
                 <input type="text" name="keyword" class="input" style="width: 200px"
                        placeholder="커뮤니티 내에서 검색"
-                       value="${keyword}"
-                />
+                       value="${keyword}"/>
 
             </form>
         </div>
     </div>
     <div style="flex:1">
+        <h3>Top Writers</h3>
+        <ol>
+            <c:forEach items="${top5Writer}" var="one">
+                <li>
+                    ${one.writerId} ${one.WriteCnt}
+                </li>
+            </c:forEach>
+        </ol>
         -- 인기글 --
     </div>
 </div>

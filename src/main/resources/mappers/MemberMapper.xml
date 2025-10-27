@@ -14,4 +14,13 @@
         resultType="com.example.app.model.Member">
         select * from member where nickname=#{nickname}
     </select>
+    <update id="settingProfile" parameterType="member">
+        update member set name=#{name}, nickname=#{nickname}, email=#{email} where id=#{id}
+    </update>
+    <update id="settingPassword">
+        update member set password = #{password} where id = #{id}
+    </update>
+    <delete id="deleteById" parameterType="string">
+        delete from member where id =#{id}
+    </delete>
 </mapper>

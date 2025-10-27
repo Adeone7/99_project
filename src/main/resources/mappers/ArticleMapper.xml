@@ -25,15 +25,27 @@
         where title like #{keyword} or content like #{keyword}
         order by wroteAt desc limit 10 offset #{offset}
     </select>
-
+    <select id="selectTop5Likes" resultType="article"
+            parameterType="java.time.LocalDate">
+        select * from article
+        where likeCnt > 0 and wroteAt >= #{date}
+        order by likeCnt desc limit 5
+    </select>
     <select id="selectByTopic" resultType="Article" parameterType="string">
         select * from article where topic=#{topic}
     </select>
     <select id="selectByNo" resultType="Article" parameterType="int">
         select * from article where no=#{no}
     </select>
+    <select id="selectTop5Writer" resultType="writeCounter">
+        select writerId, count(*) as writeCnt from article
+        group by writerId order by writeCnt desc limit 5;
+    </select>
     <update id="updateViewCnt" parameterType="int">
         update article set viewCnt=viewCnt+1 where no=#{no}
+    </update>
+    <update id="increaseCommentCnt" parameterType="int">
+        update article set commentCnt=commentCnt+1 where no=#{no}
     </update>
     <update id="increaseLikeCnt" parameterType="int">
         update article set likeCnt=likeCnt+1 where no=#{no}
@@ -41,7 +53,9 @@
     <update id="decreaseLikeCnt" parameterType="int">
         update article set likeCnt=likeCnt-1 where no=#{no}
     </update>
+
     <delete id="deleteByNo" parameterType="int">
         delete from article where no=#{no}
     </delete>
+
 </mapper>
